@@ -1,8 +1,12 @@
-from app.Performer_Management import x
+from app.Performer_Management import get_performer_name
 from unittest.mock import patch
 import pytest
 
-# TESTS FOR PERFORMERS UP TO LINE 86
+def test_get_performer_name():
+    result = get_performer_name("Slipknot")
+    assert result == "Hello Slipknot!"
+
+
 # TEST 1: Check whether a performer is added correctly
 # def test_add_performer():
 #     inputs = ["Joshua", "Lead Guitar", "stop"]

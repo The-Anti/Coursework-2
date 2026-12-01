@@ -1,3 +1,5 @@
+def get_performer_name(name):
+    return "Hello " + name + "!"
 
 def banner():
     print("""
@@ -8,7 +10,8 @@ def banner():
     """)
 
 def main():
-    return
+    banner()
+    get_performer_name("Slipknot")
 
 if __name__ == "__main__":
     main()
