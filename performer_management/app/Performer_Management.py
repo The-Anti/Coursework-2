@@ -1,3 +1,26 @@
+import csv
+
+def get_saved_performers_as_dict():
+    performers = {}
+    with open("app/Performer_Records.csv") as file:
+        reader = csv.reader(file)
+        next(reader)
+        for row in reader:
+            performers[row[0]] = row[1]
+    return performers
+
+def add_performers_into_csv(performer_details):
+    # Source - https://stackoverflow.com/a/21870021
+    # Posted by Óscar López
+    # Retrieved 2026-12-15, License - CC BY-SA 3.0
+
+    performer, contacts = zip(*performer_details.items())
+
+    with open("app/Performer_Records.csv", "a", newline="") as file:
+        writer = csv.writer(file)
+        for i in range(len(performer)):
+            writer.writerow([performer[i]] + [contacts[i]])
+
 def get_performer_name(name):
     global List_Of_Performers
     List_Of_Performers.append(name)
